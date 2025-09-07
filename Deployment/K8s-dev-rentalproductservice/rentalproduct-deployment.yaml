@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rental-product-service
+  labels:
+    app: rental-product-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rental-product-service
+  template:
+    metadata:
+      labels:
+        app: rental-product-service
+    spec:
+      containers:
+        - name: rental-product-service
+          image: docker.io/devbhaskar/rentalproductservice:0.0.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: "dev"   # or "prod", "staging", etc.
+      imagePullSecrets:
+        - name: regcred
