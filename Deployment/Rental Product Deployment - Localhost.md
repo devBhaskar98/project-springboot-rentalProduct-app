@@ -1,11 +1,11 @@
 ### Start minikube 
 ```
-$minikube start --driver=virtualbox
+minikube start --driver=docker
 ```
 
 ### verify minikube run
 ```
-$minikube status
+minikube status
 ```
 
 
@@ -45,42 +45,32 @@ kubectl apply -f rentalproduct-service.yaml
 #### View Logs of Rental Product
 
 ```
-kubectl logs -f rental-product-service-75bd7b57d6-nv9fr
+kubectl logs -f rental-product-service-7f5fb4b6bb-d9jd4
+```
+
+### SVC - Verify
+
+This command will:
+- Find your service
+- Open your default browser to the correct URL (something like http://127.0.0.1:XXXXX)
+- Automatically forward traffic from your host to the pod
+```
+minikube service rental-product-service
 ```
 
 
-
-
-### Verify
-
-the svc is exposed in kubernetes pod
-
-Let’s break this down:
-```
-rental-product-service   NodePort    10.107.69.48   <none>   8080:30080/TCP
-```
-- Inside the pod: Spring Boot is running on port 8080
-- Kubernetes Service maps 8080 → NodePort 30080
-- NodePort means you can access it on any Kubernetes node’s IP:30080
-
-
-With Minikube, the node is running inside a VM or container, not directly your Windows host.
-So localhost:30080 won’t work.
-```
-minikube service rental-product-service --url
-```
 
 
 ### Connect to DB from Localhost
 
 The db is in K8 cluster to access from localhost, need to forward the port
-
+XX
 ```
 kubectl port-forward svc/postgres 5433:5432
 ```
 
 In case timezone issue
 ```
-kubectl exec -it postgres-d8fb5c647-qrd4m -- psql -U postgres -d rental_product -c "SHOW TIMEZONE;"
+kubectl exec -it postgres-66fc974bc6-rn757 -- psql -U postgres -d rental_product -c "SHOW TIMEZONE;"
 ```
 

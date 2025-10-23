@@ -7,6 +7,6 @@ spec:
   selector:
     app: rental-product-service
   ports:
-    - port: 8080
-      targetPort: 8080
-      nodePort: 30080
+    - port: 8081         # service port (cluster internal)
+      targetPort: 8081   # container's Tomcat port
+      nodePort: 30080    # external port on Minikube VM
